@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บุคลากร - วิทยาลัยอาชีวศึกษาฉะเชิงเทรา</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .personnel-page {
+            padding: 60px 20px;
+            background-color: #f9fafb;
+            min-height: 70vh;
+        }
+
+        .department-section {
+            margin-bottom: 60px;
+        }
+
+        .department-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px 40px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .department-header h3 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .department-header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+
+        .personnel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .personnel-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .personnel-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border-color: #667eea;
+        }
+
+        .personnel-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+        }
+
+        .personnel-name {
+            font-size: 20px;
+            color: #1e3c72;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .personnel-position {
+            color: #667eea;
+            font-size: 15px;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .personnel-department {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .personnel-expertise {
+            background: #f0f4ff;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .stats-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .stat-box .number {
+            font-size: 42px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .stat-box .label {
+            color: #555;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo-section">
+                <div class="logo">🎓</div>
+                <div class="school-name">
+                    <h1>วิทยาลัยอาชีวศึกษาฉะเชิงเทรา</h1>
+                    <p>Chachoengsao Vocational College</p>
+                </div>
+            </div>
+            <nav class="navigation">
+                <ul>
+                    <li><a href="index.html">หน้าหลัก</a></li>
+                    <li><a href="executives.html">ผู้บริหาร</a></li>
+                    <li><a href="personnel.html" class="active">บุคลากร</a></li>
+                    <li><a href="students.html">นักเรียน นักศึกษา</a></li>
+                    <li><a href="programs.html">สาขาวิชา</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <section class="personnel-page">
+        <div class="container">
+            <div class="section-header">
+                <h2>บุคลากรวิทยาลัย</h2>
+                <div class="underline"></div>
+            </div>
+
+            <!-- Statistics Summary -->
+            <div class="stats-summary">
+                <div class="stat-box">
+                    <div class="number">82</div>
+                    <div class="label">บุคลากรทั้งหมด</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">65</div>
+                    <div class="label">ครูผู้สอน</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">17</div>
+                    <div class="label">เจ้าหน้าที่สนับสนุน</div>
+                </div>
+            </div>
+
+            <!-- สาขาช่างอุตสาหกรรม -->
+            <div class="department-section">
+                <div class="department-header">
+                    <h3>🔧 แผนกวิชาช่างอุตสาหกรรม</h3>
+                    <p>คณาจารย์ผู้เชี่ยวชาญด้านเทคโนโลยีอุตสาหกรรมและวิศวกรรม</p>
+                </div>
+                <div class="personnel-grid">
+                    <div class="personnel-card">
+                        <div class="personnel-avatar">👨‍🔧</div>
+                        <h4 class="personnel-name">นายธนพล ช่างกล</h4>
+                        <p class="personnel-position">หัวหน้าแผนกช่างอุตสาหกรรม</p>
+                        <p class="personnel-department">ช่างกลโรงงาน</p>
+                        <div class="personnel-expertise">เครื่องกล, CNC, การออกแบบชิ้นงาน</div>
+                    </div>
+                    <div class="personnel-card">
+                        <div class="personnel-avatar">👨‍🔧</div>
+                        <h4 class="personnel-name">นายสมศักดิ์ ไฟฟ้า</h4>
+                        <p class="personnel-position">ครูผู้สอน</p>
+                        <p class="personnel-department">ช่างไฟฟ้ากำลัง</p>
+                        <div class="personnel-expertise">ระบบไฟฟ้า, PLC, ระบบควบคุมอัตโนมัติ</div>
+                    </div>
+                    <div class="personnel-card">
+                        <div class="personnel-avatar">👨‍🔧</div>
+                        <h4 class="personnel-name">นายประยุทธ เชื่อม</h4>
+                        <p class="personnel-position">ครูผู้สอน</p>
+                        <p class="personnel-department">ช่างเชื่อมโลหะ</p>
+                        <div class="personnel-expertise">เชื่อม TIG, MIG, งานโครงสร้าง</div>
+                    </div>
+                    <div class="personnel-card">
+                        <div class="personnel-avatar">👨‍🔧</div>
+                        <h4 class="personnel-name">นายวีระ อิเล็ก</h4>
+                        <p class="personnel-position">ครูผู้สอน</p>
+                        <p class="personnel-department">ช่างอิเล็กทรอนิกส์</p>
+                        <div class="personnel-expertise">วงจรอิเล็กทรอนิกส์, Arduino, IoT</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- สาขาบริหารธุรกิจ -->
+            <div class="department-section">
+                <div class="department-header">
+                    <h3>💼 แผนกวิชาบริหารธุรกิจ</h3>
+                    <p>คณาจารย์ผู้เชี่ยวชาญด้านธุรกิจและการจัดการ</p>
+                </div>
+                <div class="personnel-grid">
+                    <div class="personnel-card">
+                        <div class="personnel-avatar">👩‍💼</div>
+                        <h4 class="personnel-name">นางสาวมาลี การบัญชี</h4>
+                        <p class="personnel-position">หัวหน้าแผนกบริหารธุรกิจ</p>
+                        <p class="personnel-department">การบัญชี</p>
+                        <div class="personnel-expertise">บัญชีต้นทุน, ภาษีอากร, การตรวจสอบ</div>
+                    </div>
+                    <div class="personnel-card">
+                        <div class="personnel-avatar">👩‍💼</div>
+                        <h4 class="personnel-name">นางสาววรรณา ตลาด</h4>
+                        <p class="personnel-position">ครูผู้สอน</p>
+                        <p class="personnel-department">การตลาด</p>
+                        <div class="personnel-expertise">Digital Marketing, โซเชียลมีเดีย</div>
+                    </div>
+                    <div class="personnel-card">
+                        <div class="personnel-avatar">👨‍💼</div>
+                        <h4 class="personnel-name">นายสุรชัย คอมพิว</h4>
+                        <p class="personnel-position">ครูผู้สอน</p>
+                        <p class="personnel-department">คอมพิวเตอร์ธุรกิจ</p>
+                        <div class="personnel-expertise">Microsoft Office, ระบบสารสนเทศ</div>
+                    </div>
+                    <div class="personnel-card">
+                        <div class="personnel-avatar">👩‍💼</div>
+                        <h4 class="personnel-name">นางพิมพ์พร ธุรการ</h4>
+                        <p class="personnel-position">ครูผู้สอน</p>
+                        <p class="personnel-department">การเลขานุการ</p>
+                        <div class="personnel-expertise">งานธุรการ, การจัดการสำนักงาน</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- สาขาคอมพิวเตอร์ -->
+            <div class="department-section">
+                <div class="department-header">
+                    <h3>💻 แผนกวิชาคอมพิวเตอร์</h3>
+                    <p>คณาจารย์ผู้เชี่ยวชาญด้านเทคโนโลยีสารสนเทศ</p>
+                </div>
+                <div class="personnel-grid">
+                    <div class="personnel-card">
+                        <div class="personnel-avatar">👨‍💻</div>
+                        <h4 class="personnel-name">นายวิทยา โค้ดดิ้ง</h4>
+                        <p class="personnel-position">หัวหน้าแผนกคอมพิวเตอร์</p>
+                        <p class="personnel-department">เทคโนโลยีสารสนเทศ</p>
+                        <div class="personnel-expertise">Programming, Database, Web Development</div>
+                    </div>
+                    <div class="personnel-card">
+                        <div class="personnel-avatar">👨‍💻</div>
+                        <h4 class="personnel-name">นายเทคนิค เน็ตเวิร์ก</h4>
+                        <p class="personnel-position">ครูผู้สอน</p>
+                        <p class="personnel-department">เครือข่ายคอมพิวเตอร์</p>
+                        <div class="personnel-expertise">Network, Server, Security</div>
+                    </div>
+                    <div class="personnel-card">
+                        <div class="personnel-avatar">👩‍💻</div>
+                        <h4 class="personnel-name">นางสาวกราฟิก ดีไซน์</h4>
+                        <p class="personnel-position">ครูผู้สอน</p>
+                        <p class="personnel-department">คอมพิวเตอร์กราฟิก</p>
+                        <div class="personnel-expertise">Adobe, 3D Design, Animation</div>
+                    </div>
+                    <div class="personnel-card">
+                        <div class="personnel-avatar">👨‍💻</div>
+                        <h4 class="personnel-name">นายแอป มือถือ</h4>
+                        <p class="personnel-position">ครูผู้สอน</p>
+                        <p class="personnel-department">พัฒนาแอปพลิเคชัน</p>
+                        <div class="personnel-expertise">Mobile App, Flutter, React Native</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- สาขาท่องเที่ยว -->
+            <div class="department-section">
+                <div class="department-header">
+                    <h3>✈️ แผนกวิชาการท่องเที่ยวและการโรงแรม</h3>
+                    <p>คณาจารย์ผู้เชี่ยวชาญด้านการบริการและการท่องเที่ยว</p>
+                </div>
+                <div class="personnel-grid">
+                    <div class="personnel-card">
+                        <div class="personnel-avatar">👩‍✈️</div>
+                        <h4 class="personnel-name">นางสาวทัศนีย์ ท่องเที่ยว</h4>
+                        <p class="personnel-position">หัวหน้าแผนกการท่องเที่ยว</p>
+                        <p class="personnel-department">การจัดการท่องเที่ยว</p>
+                        <div class="personnel-expertise">มัคคุเทศก์, การวางแผนทัวร์</div>
+                    </div>
+                    <div class="personnel-card">
+                        <div class="personnel-avatar">👨‍🍳</div>
+                        <h4 class="personnel-name">นายอาหาร โรงแรม</h4>
+                        <p class="personnel-position">ครูผู้สอน</p>
+                        <p class="personnel-department">การโรงแรมและบริการ</p>
+                        <div class="personnel-expertise">Front Office, Housekeeping</div>
+                    </div>
+                    <div class="personnel-card">
+                        <div class="personnel-avatar">👩‍🍳</div>
+                        <h4 class="personnel-name">นางสาวอาหาร ไทย</h4>
+                        <p class="personnel-position">ครูผู้สอน</p>
+                        <p class="personnel-department">การประกอบอาหาร</p>
+                        <div class="personnel-expertise">อาหารไทย, อาหารนานาชาติ</div>
+                    </div>
+                    <div class="personnel-card">
+                        <div class="personnel-avatar">👨‍🍳</div>
+                        <h4 class="personnel-name">นายเบเกอรี่ ขนมปัง</h4>
+                        <p class="personnel-position">ครูผู้สอน</p>
+                        <p class="personnel-department">ขนมอบและเครื่องดื่ม</p>
+                        <div class="personnel-expertise">Bakery, Pastry, Barista</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- เจ้าหน้าที่สนับสนุน -->
+            <div class="department-section">
+                <div class="department-header">
+                    <h3>👥 เจ้าหน้าที่สนับสนุน</h3>
+                    <p>ทีมงานสนับสนุนการบริหารและการดำเนินงาน</p>
+                </div>
+                <div class="personnel-grid">
+                    <div class="personnel-card">
+                        <div class="personnel-avatar">👩‍💼</div>
+                        <h4 class="personnel-name">นางสาวธุรการ ดี</h4>
+                        <p class="personnel-position">หัวหน้างานธุรการ</p>
+                        <p class="personnel-department">งานธุรการ</p>
+                        <div class="personnel-expertise">งานสารบรรณ, งานประชุม</div>
+                    </div>
+                    <div class="personnel-card">
+                        <div class="personnel-avatar">👨‍💼</div>
+                        <h4 class="personnel-name">นายการเงิน เรียบร้อย</h4>
+                        <p class="personnel-position">เจ้าหน้าที่การเงิน</p>
+                        <p class="personnel-department">งานการเงิน</p>
+                        <div class="personnel-expertise">การเงิน, บัญชี, พัสดุ</div>
+                    </div>
+                    <div class="personnel-card">
+                        <div class="personnel-avatar">👨‍💼</div>
+                        <h4 class="personnel-name">นายห้องสมุด หนังสือ</h4>
+                        <p class="personnel-position">บรรณารักษ์</p>
+                        <p class="personnel-department">ห้องสมุด</p>
+                        <div class="personnel-expertise">การจัดการห้องสมุด</div>
+                    </div>
+                    <div class="personnel-card">
+                        <div class="personnel-avatar">👨‍⚕️</div>
+                        <h4 class="personnel-name">นายพยาบาล สุขภาพ</h4>
+                        <p class="personnel-position">พยาบาลวิชาชีพ</p>
+                        <p class="personnel-department">งานอนามัย</p>
+                        <div class="personnel-expertise">ดูแลสุขภาพนักเรียน</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>วิทยาลัยอาชีวศึกษาฉะเชิงเทรา</h3>
+                    <p>🏫 99 ถนนฉะเชิงเทรา-บางปะกง ตำบลหน้าเมือง<br>
+                       อำเภอเมืองฉะเชิงเทรา จังหวัดฉะเชิงเทรา 24000</p>
+                </div>
+                <div class="footer-section">
+                    <h3>ติดต่อเรา</h3>
+                    <p>📞 โทรศัพท์: 038-511-234<br>
+                       📠 โทรสาร: 038-511-235<br>
+                       ✉️ อีเมล: info@ccvc.ac.th</p>
+                </div>
+                <div class="footer-section">
+                    <h3>เวลาทำการ</h3>
+                    <p>⏰ จันทร์ - ศุกร์<br>
+                       เวลา 08:00 - 16:30 น.<br>
+                       (เว้นวันหยุดราชการ)</p>
+                </div>
+                <div class="footer-section">
+                    <h3>ติดตามเรา</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-icon">📘 Facebook</a>
+                        <a href="#" class="social-icon">📸 Instagram</a>
+                        <a href="#" class="social-icon">▶️ YouTube</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2568 วิทยาลัยอาชีวศึกษาฉะเชิงเทรา | พัฒนาโดยนักศึกษา</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

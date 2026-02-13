@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สาขาวิชาที่เปิดสอน - วิทยาลัยอาชีวศึกษาฉะเชิงเทรา</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .programs-page {
+            padding: 60px 20px;
+            background-color: #f9fafb;
+            min-height: 70vh;
+        }
+
+        .programs-intro {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 60px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .programs-intro h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .programs-intro p {
+            font-size: 18px;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .department-section {
+            margin-bottom: 50px;
+        }
+
+        .department-title {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 25px 40px;
+            border-radius: 15px 15px 0 0;
+            margin-bottom: 0;
+        }
+
+        .department-title h3 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .department-title p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 0;
+            background: white;
+            border-radius: 0 0 15px 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .program-card {
+            padding: 35px 30px;
+            border-right: 1px solid #f0f0f0;
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.3s;
+        }
+
+        .program-card:hover {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            transform: scale(1.02);
+            z-index: 1;
+        }
+
+        .program-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .program-name {
+            font-size: 22px;
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .program-level {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .program-description {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+
+        .program-duration {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .program-duration strong {
+            color: #667eea;
+        }
+
+        .program-features {
+            margin-top: 15px;
+        }
+
+        .program-features ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .program-features li {
+            color: #555;
+            padding: 5px 0;
+            padding-left: 25px;
+            position: relative;
+            font-size: 14px;
+        }
+
+        .program-features li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .admission-info {
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            margin-top: 60px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .admission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .admission-item {
+            text-align: center;
+            padding: 25px;
+            background: #f9fafb;
+            border-radius: 12px;
+        }
+
+        .admission-item .icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .admission-item h4 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .admission-item p {
+            color: #666;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo-section">
+                <div class="logo">🎓</div>
+                <div class="school-name">
+                    <h1>วิทยาลัยอาชีวศึกษาฉะเชิงเทรา</h1>
+                    <p>Chachoengsao Vocational College</p>
+                </div>
+            </div>
+            <nav class="navigation">
+                <ul>
+                    <li><a href="index.html">หน้าหลัก</a></li>
+                    <li><a href="executives.html">ผู้บริหาร</a></li>
+                    <li><a href="personnel.html">บุคลากร</a></li>
+                    <li><a href="students.html">นักเรียน นักศึกษา</a></li>
+                    <li><a href="programs.html" class="active">สาขาวิชา</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <section class="programs-page">
+        <div class="container">
+            <div class="section-header">
+                <h2>สาขาวิชาที่เปิดสอน</h2>
+                <div class="underline"></div>
+            </div>
+
+            <div class="programs-intro">
+                <h2>เรียนรู้ ฝึกปฏิบัติ พร้อมทำงาน</h2>
+                <p>
+                    วิทยาลัยอาชีวศึกษาฉะเชิงเทรา เปิดสอน 12 สาขาวิชา ครบทุกสายอาชีพ 
+                    พร้อมอุปกรณ์ที่ทันสมัย ครูผู้สอนมืออาชีพ และโอกาสฝึกงานในสถานประกอบการชั้นนำ
+                </p>
+            </div>
+
+            <!-- แผนกช่างอุตสาหกรรม -->
+            <div class="department-section">
+                <div class="department-title">
+                    <h3>🔧 แผนกวิชาช่างอุตสาหกรรม</h3>
+                    <p>Industrial Technology Department</p>
+                </div>
+                <div class="programs-grid">
+                    <div class="program-card">
+                        <div class="program-icon">⚙️</div>
+                        <h4 class="program-name">ช่างกลโรงงาน</h4>
+                        <span class="program-level">ปวช. / ปวส.</span>
+                        <p class="program-description">
+                            เรียนรู้การใช้เครื่องมือกล การผลิตชิ้นงาน การอ่านแบบ และเทคโนโลยี CNC
+                        </p>
+                        <div class="program-duration">
+                            <strong>⏱️ ระยะเวลา:</strong> ปวช. 3 ปี / ปวส. 2 ปี
+                        </div>
+                        <div class="program-features">
+                            <ul>
+                                <li>ห้องปฏิบัติการเครื่องมือกลทันสมัย</li>
+                                <li>เครื่อง CNC และ CAD/CAM</li>
+                                <li>ฝึกงานในโรงงานอุตสาหกรรม</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="program-card">
+                        <div class="program-icon">⚡</div>
+                        <h4 class="program-name">ช่างไฟฟ้างำลัง</h4>
+                        <span class="program-level">ปวช. / ปวส.</span>
+                        <p class="program-description">
+                            ศึกษาระบบไฟฟ้า การติดตั้ง ซ่อมบำรุง และระบบควบคุมอัตโนมัติ
+                        </p>
+                        <div class="program-duration">
+                            <strong>⏱️ ระยะเวลา:</strong> ปวช. 3 ปี / ปวส. 2 ปี
+                        </div>
+                        <div class="program-features">
+                            <ul>
+                                <li>ระบบไฟฟ้าโรงงาน</li>
+                                <li>PLC และระบบควบคุม</li>
+                                <li>พลังงานทดแทน Solar Cell</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="program-card">
+                        <div class="program-icon">🔥</div>
+                        <h4 class="program-name">ช่างเชื่อมโลหะ</h4>
+                        <span class="program-level">ปวช. / ปวส.</span>
+                        <p class="program-description">
+                            ฝึกทักษะการเชื่อมโลหะทุกประเภท งานโครงสร้าง และควบคุมคุณภาพ
+                        </p>
+                        <div class="program-duration">
+                            <strong>⏱️ ระยะเวลา:</strong> ปวช. 3 ปี / ปวส. 2 ปี
+                        </div>
+                        <div class="program-features">
+                            <ul>
+                                <li>เชื่อม TIG, MIG, SMAW</li>
+                                <li>งานโครงสร้างเหล็ก</li>
+                                <li>ทดสอบมาตรฐานช่างเชื่อม</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="program-card">
+                        <div class="program-icon">📱</div>
+                        <h4 class="program-name">ช่างอิเล็กทรอนิกส์</h4>
+                        <span class="program-level">ปวช. / ปวส.</span>
+                        <p class="program-description">
+                            เรียนรู้วงจรอิเล็กทรอนิกส์ การซ่อมบำรุง และเทคโนโลยี IoT
+                        </p>
+                        <div class="program-duration">
+                            <strong>⏱️ ระยะเวลา:</strong> ปวช. 3 ปี / ปวส. 2 ปี
+                        </div>
+                        <div class="program-features">
+                            <ul>
+                                <li>วงจรอิเล็กทรอนิกส์</li>
+                                <li>Arduino และ Microcontroller</li>
+                                <li>ซ่อมอุปกรณ์อิเล็กทรอนิกส์</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- แผนกบริหารธุรกิจ -->
+            <div class="department-section">
+                <div class="department-title">
+                    <h3>💼 แผนกวิชาบริหารธุรกิจ</h3>
+                    <p>Business Administration Department</p>
+                </div>
+                <div class="programs-grid">
+                    <div class="program-card">
+                        <div class="program-icon">📊</div>
+                        <h4 class="program-name">การบัญชี</h4>
+                        <span class="program-level">ปวช. / ปวส.</span>
+                        <p class="program-description">
+                            เรียนรู้การบันทึกบัญชี จัดทำงบการเงิน ภาษีอากร และการตรวจสอบ
+                        </p>
+                        <div class="program-duration">
+                            <strong>⏱️ ระยะเวลา:</strong> ปวช. 3 ปี / ปวส. 2 ปี
+                        </div>
+                        <div class="program-features">
+                            <ul>
+                                <li>โปรแกรมบัญชีสำเร็จรูป</li>
+                                <li>ภาษีอากรและกฎหมายธุรกิจ</li>
+                                <li>งบการเงินและการวิเคราะห์</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="program-card">
+                        <div class="program-icon">📈</div>
+                        <h4 class="program-name">การตลาด</h4>
+                        <span class="program-level">ปวช. / ปวส.</span>
+                        <p class="program-description">
+                            ศึกษากลยุทธ์การตลาด Digital Marketing และการขายออนไลน์
+                        </p>
+                        <div class="program-duration">
+                            <strong>⏱️ ระยะเวลา:</strong> ปวช. 3 ปี / ปวส. 2 ปี
+                        </div>
+                        <div class="program-features">
+                            <ul>
+                                <li>Digital Marketing</li>
+                                <li>E-Commerce และ Live Shopping</li>
+                                <li>Social Media Marketing</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="program-card">
+                        <div class="program-icon">📋</div>
+                        <h4 class="program-name">การเลขานุการ</h4>
+                        <span class="program-level">ปวช. / ปวส.</span>
+                        <p class="program-description">
+                            เรียนรู้งานธุรการ การจัดการสำนักงาน และทักษะเลขานุการมืออาชีพ
+                        </p>
+                        <div class="program-duration">
+                            <strong>⏱️ ระยะเวลา:</strong> ปวช. 3 ปี / ปวส. 2 ปี
+                        </div>
+                        <div class="program-features">
+                            <ul>
+                                <li>การจัดการสำนักงาน</li>
+                                <li>ภาษาอังกฤษธุรกิจ</li>
+                                <li>เทคโนโลยีสำนักงาน</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- แผนกคอมพิวเตอร์ -->
+            <div class="department-section">
+                <div class="department-title">
+                    <h3>💻 แผนกวิชาคอมพิวเตอร์</h3>
+                    <p>Computer Technology Department</p>
+                </div>
+                <div class="programs-grid">
+                    <div class="program-card">
+                        <div class="program-icon">🖥️</div>
+                        <h4 class="program-name">เทคโนโลยีสารสนเทศ</h4>
+                        <span class="program-level">ปวช. / ปวส.</span>
+                        <p class="program-description">
+                            เขียนโปรแกรม พัฒนาเว็บไซต์ ระบบฐานข้อมูล และแอปพลิเคชัน
+                        </p>
+                        <div class="program-duration">
+                            <strong>⏱️ ระยะเวลา:</strong> ปวช. 3 ปี / ปวส. 2 ปี
+                        </div>
+                        <div class="program-features">
+                            <ul>
+                                <li>Programming (Python, JavaScript)</li>
+                                <li>Web Development</li>
+                                <li>Database Management</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="program-card">
+                        <div class="program-icon">🌐</div>
+                        <h4 class="program-name">เครือข่ายคอมพิวเตอร์</h4>
+                        <span class="program-level">ปวส.</span>
+                        <p class="program-description">
+                            ออกแบบและบริหารจัดการระบบเครือข่าย Server และความปลอดภัย
+                        </p>
+                        <div class="program-duration">
+                            <strong>⏱️ ระยะเวลา:</strong> ปวส. 2 ปี
+                        </div>
+                        <div class="program-features">
+                            <ul>
+                                <li>Network Administration</li>
+                                <li>Server Management</li>
+                                <li>Cybersecurity</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="program-card">
+                        <div class="program-icon">🎨</div>
+                        <h4 class="program-name">คอมพิวเตอร์กราฟิก</h4>
+                        <span class="program-level">ปวช. / ปวส.</span>
+                        <p class="program-description">
+                            ออกแบบกราฟิก สร้างสรรค์งานมัลติมีเดีย และแอนิเมชัน
+                        </p>
+                        <div class="program-duration">
+                            <strong>⏱️ ระยะเวลา:</strong> ปวช. 3 ปี / ปวส. 2 ปี
+                        </div>
+                        <div class="program-features">
+                            <ul>
+                                <li>Adobe Photoshop, Illustrator</li>
+                                <li>3D Design และ Animation</li>
+                                <li>Video Editing</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- แผนกท่องเที่ยว -->
+            <div class="department-section">
+                <div class="department-title">
+                    <h3>✈️ แผนกวิชาการท่องเที่ยวและการโรงแรม</h3>
+                    <p>Tourism and Hospitality Department</p>
+                </div>
+                <div class="programs-grid">
+                    <div class="program-card">
+                        <div class="program-icon">🗺️</div>
+                        <h4 class="program-name">การท่องเที่ยว</h4>
+                        <span class="program-level">ปวช. / ปวส.</span>
+                        <p class="program-description">
+                            เรียนรู้การเป็นมัคคุเทศก์ วางแผนทัวร์ และบริหารธุรกิจท่องเที่ยว
+                        </p>
+                        <div class="program-duration">
+                            <strong>⏱️ ระยะเวลา:</strong> ปวช. 3 ปี / ปวส. 2 ปี
+                        </div>
+                        <div class="program-features">
+                            <ul>
+                                <li>มัคคุเทศก์ท้องถิ่น</li>
+                                <li>การวางแผนทัวร์</li>
+                                <li>ภาษาต่างประเทศ</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="program-card">
+                        <div class="program-icon">🏨</div>
+                        <h4 class="program-name">การโรงแรมและบริการ</h4>
+                        <span class="program-level">ปวช. / ปวส.</span>
+                        <p class="program-description">
+                            ศึกษางานบริการ Front Office Housekeeping และการจัดการโรงแรม
+                        </p>
+                        <div class="program-duration">
+                            <strong>⏱️ ระยะเวลา:</strong> ปวช. 3 ปี / ปวส. 2 ปี
+                        </div>
+                        <div class="program-features">
+                            <ul>
+                                <li>Front Office Operations</li>
+                                <li>Housekeeping Management</li>
+                                <li>Customer Service Excellence</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="program-card">
+                        <div class="program-icon">👨‍🍳</div>
+                        <h4 class="program-name">อาหารและโภชนาการ</h4>
+                        <span class="program-level">ปวช. / ปวส.</span>
+                        <p class="program-description">
+                            เรียนรู้การประกอบอาหารไทย อาหารนานาชาติ และขนมอบ
+                        </p>
+                        <div class="program-duration">
+                            <strong>⏱️ ระยะเวลา:</strong> ปวช. 3 ปี / ปวส. 2 ปี
+                        </div>
+                        <div class="program-features">
+                            <ul>
+                                <li>อาหารไทยและนานาชาติ</li>
+                                <li>Bakery และ Pastry</li>
+                                <li>Barista และเครื่องดื่ม</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admission Info -->
+            <div class="admission-info">
+                <div class="section-header">
+                    <h2>ข้อมูลการสมัครเรียน</h2>
+                    <div class="underline"></div>
+                </div>
+                <div class="admission-grid">
+                    <div class="admission-item">
+                        <div class="icon">📝</div>
+                        <h4>คุณสมบัติผู้สมัคร</h4>
+                        <p>ปวช.: จบ ม.3 หรือเทียบเท่า<br>ปวส.: จบ ปวช. หรือ ม.6</p>
+                    </div>
+                    <div class="admission-item">
+                        <div class="icon">📅</div>
+                        <h4>เปิดรับสมัคร</h4>
+                        <p>รอบที่ 1: ธันวาคม - กุมภาพันธ์<br>รอบที่ 2: เมษายน - พฤษภาคม</p>
+                    </div>
+                    <div class="admission-item">
+                        <div class="icon">💰</div>
+                        <h4>ค่าธรรมเนียม</h4>
+                        <p>การศึกษาฟรี 15 ปี<br>มีทุนการศึกษาให้เลือกหลากหลาย</p>
+                    </div>
+                    <div class="admission-item">
+                        <div class="icon">📞</div>
+                        <h4>ติดต่อสอบถาม</h4>
+                        <p>โทร: 038-511-234<br>อีเมล: admission@ccvc.ac.th</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>วิทยาลัยอาชีวศึกษาฉะเชิงเทรา</h3>
+                    <p>🏫 99 ถนนฉะเชิงเทรา-บางปะกง ตำบลหน้าเมือง<br>
+                       อำเภอเมืองฉะเชิงเทรา จังหวัดฉะเชิงเทรา 24000</p>
+                </div>
+                <div class="footer-section">
+                    <h3>ติดต่อเรา</h3>
+                    <p>📞 โทรศัพท์: 038-511-234<br>
+                       📠 โทรสาร: 038-511-235<br>
+                       ✉️ อีเมล: info@ccvc.ac.th</p>
+                </div>
+                <div class="footer-section">
+                    <h3>เวลาทำการ</h3>
+                    <p>⏰ จันทร์ - ศุกร์<br>
+                       เวลา 08:00 - 16:30 น.<br>
+                       (เว้นวันหยุดราชการ)</p>
+                </div>
+                <div class="footer-section">
+                    <h3>ติดตามเรา</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-icon">📘 Facebook</a>
+                        <a href="#" class="social-icon">📸 Instagram</a>
+                        <a href="#" class="social-icon">▶️ YouTube</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2568 วิทยาลัยอาชีวศึกษาฉะเชิงเทรา | พัฒนาโดยนักศึกษา</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

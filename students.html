@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>นักเรียน นักศึกษา - วิทยาลัยอาชีวศึกษาฉะเชิงเทรา</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .students-page {
+            padding: 60px 20px;
+            background-color: white;
+            min-height: 70vh;
+        }
+
+        .student-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .stat-card .icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card .number {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .label {
+            font-size: 18px;
+            opacity: 0.95;
+        }
+
+        .activity-section {
+            margin-bottom: 60px;
+        }
+
+        .activity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .activity-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border: 2px solid #f0f0f0;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-color: #667eea;
+        }
+
+        .activity-image {
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+        }
+
+        .activity-content {
+            padding: 25px;
+        }
+
+        .activity-content h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .activity-content p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .activity-tag {
+            display: inline-block;
+            background: #f0f4ff;
+            color: #667eea;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-right: 8px;
+            margin-top: 5px;
+        }
+
+        .welfare-section {
+            background: #f9fafb;
+            padding: 50px;
+            border-radius: 15px;
+            margin-bottom: 60px;
+        }
+
+        .welfare-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .welfare-item {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .welfare-item .icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .welfare-item h4 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .welfare-item p {
+            color: #666;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .achievement-section {
+            margin-bottom: 60px;
+        }
+
+        .achievement-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .achievement-item {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            transition: all 0.3s;
+        }
+
+        .achievement-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .achievement-medal {
+            font-size: 60px;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .achievement-info h4 {
+            color: #1e3c72;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .achievement-info p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .achievement-date {
+            color: #667eea;
+            font-weight: 600;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo-section">
+                <div class="logo">🎓</div>
+                <div class="school-name">
+                    <h1>วิทยาลัยอาชีวศึกษาฉะเชิงเทรา</h1>
+                    <p>Chachoengsao Vocational College</p>
+                </div>
+            </div>
+            <nav class="navigation">
+                <ul>
+                    <li><a href="index.html">หน้าหลัก</a></li>
+                    <li><a href="executives.html">ผู้บริหาร</a></li>
+                    <li><a href="personnel.html">บุคลากร</a></li>
+                    <li><a href="students.html" class="active">นักเรียน นักศึกษา</a></li>
+                    <li><a href="programs.html">สาขาวิชา</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <section class="students-page">
+        <div class="container">
+            <div class="section-header">
+                <h2>ข้อมูลนักเรียน นักศึกษา</h2>
+                <div class="underline"></div>
+            </div>
+
+            <!-- Student Statistics -->
+            <div class="student-stats">
+                <div class="stat-card">
+                    <div class="icon">👨‍🎓</div>
+                    <div class="number">1,247</div>
+                    <div class="label">นักเรียน นักศึกษา</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon">📚</div>
+                    <div class="number">12</div>
+                    <div class="label">สาขาวิชา</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon">🏆</div>
+                    <div class="number">85</div>
+                    <div class="label">รางวัลที่ได้รับ</div>
+                </div>
+                <div class="stat-card">
+                    <div class="icon">💼</div>
+                    <div class="number">95%</div>
+                    <div class="label">มีงานทำหลังสำเร็จการศึกษา</div>
+                </div>
+            </div>
+
+            <!-- Student Welfare -->
+            <div class="welfare-section">
+                <div class="section-header">
+                    <h2>สวัสดิการนักเรียน นักศึกษา</h2>
+                    <div class="underline"></div>
+                </div>
+                <div class="welfare-grid">
+                    <div class="welfare-item">
+                        <div class="icon">💰</div>
+                        <h4>ทุนการศึกษา</h4>
+                        <p>ทุนเรียนดี, ทุนครอบครัวยากจน, ทุนกู้ยืมการศึกษา และทุนจากองค์กรภายนอก</p>
+                    </div>
+                    <div class="welfare-item">
+                        <div class="icon">🍱</div>
+                        <h4>อาหารกลางวัน</h4>
+                        <p>โรงอาหารสะอาด อาหารคุณภาพ ราคาประหยัด พร้อมบริการอาหารฟรีสำหรับนักเรียนทุนยากจน</p>
+                    </div>
+                    <div class="welfare-item">
+                        <div class="icon">🏠</div>
+                        <h4>หอพักนักศึกษา</h4>
+                        <p>หอพักภายในวิทยาลัย ปลอดภัย สะอาด พร้อมอินเทอร์เน็ตความเร็วสูง</p>
+                    </div>
+                    <div class="welfare-item">
+                        <div class="icon">⚕️</div>
+                        <h4>ห้องพยาบาล</h4>
+                        <p>บริการตรวจรักษาเบื้องต้น ประกันอุบัติเหตุ และส่งเสริมสุขภาพอนามัย</p>
+                    </div>
+                    <div class="welfare-item">
+                        <div class="icon">📚</div>
+                        <h4>ห้องสมุด</h4>
+                        <p>ห้องสมุดทันสมัย หนังสือและสื่อการเรียนครบครัน พร้อมมุมอ่านหนังสือ</p>
+                    </div>
+                    <div class="welfare-item">
+                        <div class="icon">🏋️</div>
+                        <h4>สนามกีฬา</h4>
+                        <p>สนามกีฬาหลากหลายประเภท ห้องฟิตเนส และโรงยิมเนเซียม</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Activities -->
+            <div class="activity-section">
+                <div class="section-header">
+                    <h2>กิจกรรมนักเรียน นักศึกษา</h2>
+                    <div class="underline"></div>
+                </div>
+                <div class="activity-grid">
+                    <div class="activity-card">
+                        <div class="activity-image">🎭</div>
+                        <div class="activity-content">
+                            <h3>กิจกรรมชุมนุม</h3>
+                            <p>ชุมนุมหลากหลาย ทั้งด้านกีฬา ดนตรี ศิลปะ วิชาการ และอาสาสมัคร เพื่อพัฒนาทักษะและความสามารถพิเศษ</p>
+                            <span class="activity-tag">ชุมนุม 30+ ชุมนุม</span>
+                            <span class="activity-tag">ทุกวันพุธ</span>
+                        </div>
+                    </div>
+                    <div class="activity-card">
+                        <div class="activity-image">🏆</div>
+                        <div class="activity-content">
+                            <h3>การแข่งขันทักษะวิชาชีพ</h3>
+                            <p>ส่งเสริมให้นักเรียนเข้าร่วมการแข่งขันทักษะวิชาชีพระดับจังหวัด ภาค และระดับชาติ</p>
+                            <span class="activity-tag">ทักษะวิชาชีพ</span>
+                            <span class="activity-tag">ระดับชาติ</span>
+                        </div>
+                    </div>
+                    <div class="activity-card">
+                        <div class="activity-image">🏕️</div>
+                        <div class="activity-content">
+                            <h3>กิจกรรมพัฒนาผู้เรียน</h3>
+                            <p>ค่ายพัฒนาบุคลิกภาพ กิจกรรมสร้างทีม ทัศนศึกษา และโครงการบริการชุมชน</p>
+                            <span class="activity-tag">ค่ายเยาวชน</span>
+                            <span class="activity-tag">บริการชุมชน</span>
+                        </div>
+                    </div>
+                    <div class="activity-card">
+                        <div class="activity-image">🎨</div>
+                        <div class="activity-content">
+                            <h3>กิจกรรมศิลปวัฒนธรรม</h3>
+                            <p>อนุรักษ์และส่งเสริมศิลปวัฒนธรรมไทย ผ่านกิจกรรมต่างๆ เช่น วันไหว้ครู วันลอยกระทง สงกรานต์</p>
+                            <span class="activity-tag">วัฒนธรรมไทย</span>
+                            <span class="activity-tag">ประเพณี</span>
+                        </div>
+                    </div>
+                    <div class="activity-card">
+                        <div class="activity-image">⚽</div>
+                        <div class="activity-content">
+                            <h3>กิจกรรมกีฬา</h3>
+                            <p>กีฬาภายในและกีฬาต่อต้านยาเสพติด เพื่อส่งเสริมสุขภาพและสร้างความสามัคคี</p>
+                            <span class="activity-tag">กีฬาสี</span>
+                            <span class="activity-tag">ต้านยาเสพติด</span>
+                        </div>
+                    </div>
+                    <div class="activity-card">
+                        <div class="activity-image">💼</div>
+                        <div class="activity-content">
+                            <h3>ฝึกงานในสถานประกอบการ</h3>
+                            <p>ส่งนักศึกษาฝึกงานในบริษัทและโรงงาน เพื่อสร้างประสบการณ์จริงก่อนสำเร็จการศึกษา</p>
+                            <span class="activity-tag">Internship</span>
+                            <span class="activity-tag">300+ บริษัท</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achievements -->
+            <div class="achievement-section">
+                <div class="section-header">
+                    <h2>ผลงานและรางวัล</h2>
+                    <div class="underline"></div>
+                </div>
+                <div class="achievement-list">
+                    <div class="achievement-item">
+                        <div class="achievement-medal">🥇</div>
+                        <div class="achievement-info">
+                            <h4>รางวัลชนะเลิศการแข่งขันทักษะช่างกลโรงงาน</h4>
+                            <p>นักศึกษาสาขาช่างกลคว้ารางวัลชนะเลิศระดับภาคตะวันออก ประจำปีการศึกษา 2567</p>
+                            <span class="achievement-date">📅 กุมภาพันธ์ 2568</span>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-medal">🥈</div>
+                        <div class="achievement-info">
+                            <h4>รองชนะเลิศอันดับ 1 การแข่งขันคอมพิวเตอร์กราฟิก</h4>
+                            <p>นักศึกษาสาขาคอมพิวเตอร์กราฟิก คว้ารองชนะเลิศอันดับ 1 ระดับชาติ</p>
+                            <span class="achievement-date">📅 มกราคม 2568</span>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-medal">🏆</div>
+                        <div class="achievement-info">
+                            <h4>รางวัลชมเชยการประกวดโครงงานวิทยาศาสตร์</h4>
+                            <p>โครงงานพลังงานทดแทนจากขยะอินทรีย์ ได้รับรางวัลชมเชยระดับภาค</p>
+                            <span class="achievement-date">📅 ธันวาคม 2567</span>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-medal">🥇</div>
+                        <div class="achievement-info">
+                            <h4>รางวัลชนะเลิศการแข่งขันธุรกิจจำลอง</h4>
+                            <p>นักศึกษาสาขาการตลาด คว้าชนะเลิศการแข่งขัน Business Simulation ระดับจังหวัด</p>
+                            <span class="achievement-date">📅 พฤศจิกายน 2567</span>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-medal">🎖️</div>
+                        <div class="achievement-info">
+                            <h4>รางวัลนักเรียนผู้มีความประพฤติดีเด่น</h4>
+                            <p>นักศึกษา 5 คน ได้รับพระราชทานรางวัลนักเรียนผู้มีความประพฤติดีเด่น ประจำปี 2567</p>
+                            <span class="achievement-date">📅 ตุลาคม 2567</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>วิทยาลัยอาชีวศึกษาฉะเชิงเทรา</h3>
+                    <p>🏫 99 ถนนฉะเชิงเทรา-บางปะกง ตำบลหน้าเมือง<br>
+                       อำเภอเมืองฉะเชิงเทรา จังหวัดฉะเชิงเทรา 24000</p>
+                </div>
+                <div class="footer-section">
+                    <h3>ติดต่อเรา</h3>
+                    <p>📞 โทรศัพท์: 038-511-234<br>
+                       📠 โทรสาร: 038-511-235<br>
+                       ✉️ อีเมล: info@ccvc.ac.th</p>
+                </div>
+                <div class="footer-section">
+                    <h3>เวลาทำการ</h3>
+                    <p>⏰ จันทร์ - ศุกร์<br>
+                       เวลา 08:00 - 16:30 น.<br>
+                       (เว้นวันหยุดราชการ)</p>
+                </div>
+                <div class="footer-section">
+                    <h3>ติดตามเรา</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-icon">📘 Facebook</a>
+                        <a href="#" class="social-icon">📸 Instagram</a>
+                        <a href="#" class="social-icon">▶️ YouTube</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2568 วิทยาลัยอาชีวศึกษาฉะเชิงเทรา | พัฒนาโดยนักศึกษา</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
